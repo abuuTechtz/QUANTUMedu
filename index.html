@@ -242,5 +242,43 @@ footer p {
   <p>© 2026 QUANTUMedu. All rights reserved.</p>
 </footer>
 
+<section id="authSection" style="max-width:500px;margin:40px auto;padding:25px;background:#f0f7ff;border-radius:15px;color:#123;">
+  
+  <div id="loginSection">
+    <h2>Student Login</h2>
+    <form id="loginForm">
+      <input id="loginEmail" type="email" placeholder="Email address" required style="width:100%;padding:12px;margin:8px 0;">
+      <input id="loginPassword" type="password" placeholder="Password" required style="width:100%;padding:12px;margin:8px 0;">
+      <button type="submit">Login</button>
+    </form>
+    <p>Don't have an account?
+      <button type="button" id="showRegister">Create Account</button>
+    </p>
+  </div>
+
+  <div id="registerSection" hidden>
+    <h2>Create Student Account</h2>
+    <form id="registerForm">
+      <input id="registerEmail" type="email" placeholder="Email address" required style="width:100%;padding:12px;margin:8px 0;">
+      <input id="registerPassword" type="password" placeholder="Password (minimum 6 characters)" minlength="6" required style="width:100%;padding:12px;margin:8px 0;">
+      <button type="submit">Register</button>
+    </form>
+    <p>Already have an account?
+      <button type="button" id="showLogin">Login</button>
+    </p>
+  </div>
+
+  <div id="dashboard" hidden>
+    <h2>Welcome to QUANTUMedu!</h2>
+    <p>Logged in as: <span id="studentEmail"></span></p>
+    <button type="button" id="logoutButton">Logout</button>
+  </div>
+
+  <p id="authMessage"></p>
+</section>
+
+<script type="module" src="auth.js"></script>
+</body>
+
 </body>
 </html>
