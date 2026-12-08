@@ -1,0 +1,105 @@
+
+import {
+  registerStudent,
+  loginStudent,
+  logoutStudent,
+  monitorLogin
+} from "./firebase.js";
+
+const registerForm = document.getElementById("registerForm");
+const loginForm = document.getElementById("loginForm");
+const registerSection = document.getElementById("registerSection");
+const loginSection = document.getElementById("loginSection");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("authMessage");
+
+function showMessage(text, error = false) {
+  if (message) {
+    message.textContent = text;
+    message.style.color = error ? "#dc2626" : "#15803d";
+  }
+}
+
+function showDashboard(user) {
+  registerSection.hidden = true;
+  loginSection.hidden = true;
+  dashboard.hidden = false;
+
+  document.getElementById("studentEmail").textContent = user.email;
+}
+
+function showLogin() {
+  dashboard.hidden = true;
+  registerSection.hidden = true;
+  loginSection.hidden = false;
+}
+
+function showRegister() {
+  dashboard.hidden = true;
+  loginSection.hidden = true;
+  registerSection.hidden = false;
+}
+
+registerForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
+
+  try {
+    showMessage("Creating your account...");
+    await registerStudent(email, password);
+    showMessage("Account created successfully!");
+  } catch (error) {
+    showMessage(getErrorMessage(error.code), true);
+  }
+});
+
+loginForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  try {
+    showMessage("Logging in...");
+    await loginStudent(email, password);
+    showMessage("Login successful!");
+  } catch (error) {
+    showMessage(getErrorMessage(error.code), true);
+  }
+});
+
+document.getElementById("logoutButton")?.addEventListener("click", async () => {
+  try {
+    await logoutStudent();
+    showLogin();
+    showMessage("You have logged out.");
+  } catch {
+    showMessage("Could not log out. Try again.", true);
+  }
+});
+
+document.getElementById("showRegister")?.addEventListener("click", showRegister);
+document.getElementById("showLogin")?.addEventListener("click", showLogin);
+
+function getErrorMessage(code) {
+  const errors = {
+    "auth/email-already-in-use": "This email is already registered.",
+    "auth/invalid-email": "Please enter a valid email.",
+    "auth/weak-password": "Password must have at least 6 characters.",
+    "auth/invalid-credential": "Incorrect email or password.",
+    "auth/network-request-failed": "Check your internet connection.",
+    "auth/too-many-requests": "Too many attempts. Try again later."
+  };
+
+  return errors[code] || "Something went wrong. Please try again.";
+}
+
+monitorLogin((user) => {
+  if (user) {
+    showDashboard(user);
+  } else {
+    showLogin();
+  }
+});
