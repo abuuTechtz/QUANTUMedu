@@ -11,12 +11,12 @@ import {
 
 // QUANTUMedu Firebase Configuration
 const firebaseConfig = {
-  apiKey: "WEKA_API_KEY_HAPA",
-  authDomain: "WEKA_AUTH_DOMAIN_HAPA",
+  apiKey: "AIzaSyCVxYk6XF1oPjh5VcfxDdmFf7Gnfnp3d0M",
+  authDomain: "quantumedu-cf634.firebaseapp.com",
   projectId: "quantumedu-cf634",
-  storageBucket: "WEKA_STORAGE_BUCKET_HAPA",
-  messagingSenderId: "WEKA_MESSAGING_SENDER_ID_HAPA",
-  appId: "WEKA_APP_ID_HAPA"
+  storageBucket: "quantumedu-cf634.firebasestorage.app",
+  messagingSenderId: ""274505652047",
+  appId: ""1:274505652047:web:88982f53ce23b548e7973a"
 };
 
 // Initialize Firebase
