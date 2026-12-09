@@ -14,9 +14,7 @@
   font-family: Arial, sans-serif;
 }
 
-[hidden] {
-  display: none !important;
-}
+[hidden] { display: none !important; }
 
 body {
   background: #f5f8ff;
@@ -53,37 +51,37 @@ header {
   text-align: center;
 }
 
-.auth-card h1 {
-  color: #1769d2;
-  margin-bottom: 12px;
-}
+.auth-card h1 { color: #1769d2; margin-bottom: 12px; }
+.auth-card h2 { margin: 20px 0; }
+.auth-card p { color: #718096; margin: 15px 0; }
 
-.auth-card h2 {
-  margin: 20px 0;
-}
-
-.auth-card p {
-  color: #718096;
-  margin: 15px 0;
-}
-
-.auth-card input {
+input, textarea, select {
   width: 100%;
-  padding: 15px;
+  padding: 14px;
   margin: 9px 0;
   border: 1px solid #d5dfed;
   border-radius: 10px;
   font-size: 16px;
 }
 
+textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
 button {
   cursor: pointer;
   border: none;
   border-radius: 9px;
-  padding: 14px 20px;
+  padding: 13px 18px;
   background: #1769d2;
   color: white;
   font-weight: bold;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
 }
 
 .auth-card form button {
@@ -113,19 +111,17 @@ button {
 }
 
 .hero {
-  padding: 80px 8%;
+  padding: 65px 8%;
   text-align: center;
   background: linear-gradient(135deg, #eaf3ff, white);
 }
 
 .hero h1 {
-  font-size: 42px;
+  font-size: 38px;
   margin-bottom: 18px;
 }
 
-.hero h1 span {
-  color: #1769d2;
-}
+.hero h1 span { color: #1769d2; }
 
 .hero p {
   color: #65738b;
@@ -135,18 +131,16 @@ button {
 }
 
 .section {
-  padding: 55px 7%;
+  padding: 45px 7%;
   text-align: center;
 }
 
 .section h2 {
-  font-size: 29px;
+  font-size: 28px;
   margin-bottom: 12px;
 }
 
-.section p {
-  color: #718096;
-}
+.section > p { color: #718096; }
 
 .cards {
   display: grid;
@@ -163,9 +157,21 @@ button {
   text-align: left;
 }
 
-.card .emoji {
-  font-size: 32px;
+.feature-card {
+  cursor: pointer;
+  border: 2px solid transparent;
+  width: 100%;
+  color: inherit;
+  font-weight: normal;
+  transition: .2s;
 }
+
+.feature-card:hover {
+  border-color: #1769d2;
+  transform: translateY(-3px);
+}
+
+.card .emoji { font-size: 32px; }
 
 .card h3 {
   margin: 15px 0 10px;
@@ -173,8 +179,77 @@ button {
 }
 
 .card p {
+  color: #718096;
   line-height: 1.6;
   font-size: 14px;
+}
+
+.page {
+  min-height: 75vh;
+  padding: 35px 7%;
+}
+
+.page-content {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 18px #e1e9f5;
+  margin-top: 25px;
+}
+
+.page h2 {
+  color: #1769d2;
+  margin-bottom: 15px;
+}
+
+.page p {
+  color: #718096;
+  line-height: 1.6;
+}
+
+.back-btn { margin-bottom: 20px; }
+
+.action-btn {
+  margin: 8px 5px 8px 0;
+}
+
+.result-item {
+  padding: 15px;
+  border-bottom: 1px solid #e5eaf2;
+  text-align: left;
+}
+
+.result-item h3 { color: #1769d2; margin-bottom: 8px; }
+
+.result-item img {
+  width: 85px;
+  float: left;
+  margin-right: 15px;
+}
+
+.note-item {
+  padding: 15px;
+  background: #f5f8ff;
+  border-radius: 10px;
+  margin-top: 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.note-item button { margin-top: 10px; }
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  text-align: left;
+  background: #eaf3ff;
+  color: #14213d;
+}
+
+.quiz-option.selected {
+  background: #1769d2;
+  color: white;
 }
 
 footer {
@@ -190,9 +265,8 @@ footer p {
 }
 
 @media(max-width:600px) {
-  .hero h1 {
-    font-size: 34px;
-  }
+  .hero h1 { font-size: 32px; }
+  .page-content { padding: 18px; }
 }
 </style>
 </head>
@@ -253,7 +327,7 @@ footer p {
   </div>
 </section>
 
-<!-- STUDENT DASHBOARD -->
+<!-- DASHBOARD -->
 <div id="protectedContent" hidden>
 
   <div class="account-bar">
@@ -261,81 +335,452 @@ footer p {
       <strong>Student Dashboard</strong>
       <p id="studentEmail"></p>
     </div>
-
     <button id="logoutButton" type="button">Logout</button>
   </div>
 
-  <section class="hero" id="home">
-    <h1>Learn Without <span>Limits.</span></h1>
-    <p>
-      Welcome to QUANTUMedu, your modern digital
-      learning platform. Explore knowledge, improve
-      your skills and achieve your academic goals.
-    </p>
-  </section>
+  <!-- MAIN HOME -->
+  <div id="dashboardHome">
 
-  <section class="section" id="features">
-    <h2>Explore QUANTUMedu</h2>
-    <p>Everything you need for your learning journey.</p>
+    <section class="hero">
+      <h1>Learn Without <span>Limits.</span></h1>
+      <p>
+        Welcome to QUANTUMedu, your modern digital
+        learning platform. Explore knowledge, improve
+        your skills and achieve your academic goals.
+      </p>
+    </section>
 
-    <div class="cards">
+    <section class="section">
+      <h2>Explore QUANTUMedu</h2>
+      <p>Everything you need for your learning journey.</p>
 
-      <div class="card">
-        <div class="emoji">📚</div>
-        <h3>Online Courses</h3>
-        <p>Explore educational courses and learning materials.</p>
+      <div class="cards">
+
+        <button class="card feature-card" data-page="coursesPage">
+          <div class="emoji">📚</div>
+          <h3>Online Courses</h3>
+          <p>Explore educational courses and learning materials.</p>
+        </button>
+
+        <button class="card feature-card" data-page="notesPage">
+          <div class="emoji">📝</div>
+          <h3>Study Notes</h3>
+          <p>Access and organize your study notes.</p>
+        </button>
+
+        <button class="card feature-card" data-page="libraryPage">
+          <div class="emoji">📖</div>
+          <h3>Online Library</h3>
+          <p>Discover books and educational resources.</p>
+        </button>
+
+        <button class="card feature-card" data-page="aiPage">
+          <div class="emoji">🧠</div>
+          <h3>Quantum AI</h3>
+          <p>Your AI learning assistant.</p>
+        </button>
+
+        <button class="card feature-card" data-page="quizPage">
+          <div class="emoji">🎯</div>
+          <h3>Online Quiz</h3>
+          <p>Practice questions and test your knowledge.</p>
+        </button>
+
+        <button class="card feature-card" data-page="videosPage">
+          <div class="emoji">🎥</div>
+          <h3>Video Lessons</h3>
+          <p>Learn through educational videos.</p>
+        </button>
+
       </div>
+    </section>
 
-      <div class="card">
-        <div class="emoji">📝</div>
-        <h3>Study Notes</h3>
-        <p>Access and organize your study notes.</p>
-      </div>
+    <section class="section">
+      <h2>About QUANTUMedu</h2>
+      <p>QUANTUMedu is designed to make learning accessible, simple and effective.</p>
+    </section>
 
-      <div class="card">
-        <div class="emoji">📖</div>
-        <h3>Online Library</h3>
-        <p>Discover books and educational resources.</p>
-      </div>
+    <footer>
+      <h3>QUANTUMedu</h3>
+      <p>Learn • Explore • Achieve</p>
+      <p>© 2026 QUANTUMedu. All rights reserved.</p>
+    </footer>
 
-      <div class="card">
-        <div class="emoji">🧠</div>
-        <h3>Quantum AI</h3>
-        <p>Your AI learning assistant.</p>
-      </div>
+  </div>
 
-      <div class="card">
-        <div class="emoji">🎯</div>
-        <h3>Online Quiz</h3>
-        <p>Practice questions and test your knowledge.</p>
-      </div>
+  <!-- COURSES -->
+  <section class="page" id="coursesPage" hidden>
+    <button class="back-btn" data-back>← Back to Dashboard</button>
+    <h2>📚 Online Courses</h2>
+    <p>Explore your learning subjects.</p>
 
-      <div class="card">
-        <div class="emoji">🎥</div>
-        <h3>Video Lessons</h3>
-        <p>Learn through educational videos.</p>
-      </div>
-
+    <div class="page-content">
+      <h3>Available Study Areas</h3>
+      <div class="result-item">Mathematics</div>
+      <div class="result-item">Physics</div>
+      <div class="result-item">Chemistry</div>
+      <div class="result-item">Computer Science</div>
+      <div class="result-item">Information Technology</div>
     </div>
   </section>
 
-  <section class="section" id="about">
-    <h2>About QUANTUMedu</h2>
-    <p>
-      QUANTUMedu is designed to make learning
-      accessible, simple and effective.
-    </p>
+  <!-- NOTES -->
+  <section class="page" id="notesPage" hidden>
+    <button class="back-btn" data-back>← Back to Dashboard</button>
+    <h2>📝 Study Notes</h2>
+    <p>Create and save your personal study notes.</p>
+
+    <div class="page-content">
+      <input id="noteTitle" placeholder="Note title">
+      <textarea id="noteText" placeholder="Write your notes here..."></textarea>
+      <button id="saveNote">Save Note</button>
+      <p id="noteMessage"></p>
+    </div>
+
+    <div class="page-content">
+      <h3>My Saved Notes</h3>
+      <div id="notesList"></div>
+    </div>
   </section>
 
-  <footer>
-    <h3>QUANTUMedu</h3>
-    <p>Learn • Explore • Achieve</p>
-    <p>© 2026 QUANTUMedu. All rights reserved.</p>
-  </footer>
+  <!-- LIBRARY -->
+  <section class="page" id="libraryPage" hidden>
+    <button class="back-btn" data-back>← Back to Dashboard</button>
+    <h2>📖 Online Library</h2>
+    <p>Search for books and educational resources.</p>
+
+    <div class="page-content">
+      <form id="bookSearchForm">
+        <input id="bookSearch"
+          placeholder="Search books, authors or subjects..."
+          required>
+        <button type="submit" id="bookSearchButton">Search Books</button>
+      </form>
+      <p id="libraryMessage"></p>
+      <div id="bookResults"></div>
+    </div>
+  </section>
+
+  <!-- QUANTUM AI -->
+  <section class="page" id="aiPage" hidden>
+    <button class="back-btn" data-back>← Back to Dashboard</button>
+    <h2>🧠 Quantum AI</h2>
+
+    <div class="page-content">
+      <h3>Your AI Learning Assistant</h3>
+      <p>
+        Quantum AI will help students understand topics,
+        ask academic questions and improve their learning.
+      </p>
+      <p style="margin-top:15px">
+        AI connection will be activated in a separate setup step.
+      </p>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="page" id="quizPage" hidden>
+    <button class="back-btn" data-back>← Back to Dashboard</button>
+    <h2>🎯 Online Quiz</h2>
+
+    <div class="page-content">
+      <h3 id="quizQuestion">Question 1: What is the SI unit of force?</h3>
+
+      <div id="quizOptions">
+        <button class="quiz-option" data-answer="wrong">A. Joule</button>
+        <button class="quiz-option" data-answer="correct">B. Newton</button>
+        <button class="quiz-option" data-answer="wrong">C. Watt</button>
+        <button class="quiz-option" data-answer="wrong">D. Pascal</button>
+      </div>
+
+      <p id="quizMessage"></p>
+      <button id="nextQuestion" hidden>Next Question</button>
+      <p id="quizScore"></p>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="page" id="videosPage" hidden>
+    <button class="back-btn" data-back>← Back to Dashboard</button>
+    <h2>🎥 Video Lessons</h2>
+
+    <div class="page-content">
+      <h3>Educational Video Lessons</h3>
+      <p>Find educational lessons on YouTube.</p>
+      <input id="videoSearch" placeholder="Search a lesson or subject">
+      <button id="videoSearchButton">Search Videos</button>
+    </div>
+  </section>
 
 </div>
 
 <script type="module" src="./auth.js"></script>
+
+<script>
+/* PAGE NAVIGATION */
+const home = document.getElementById("dashboardHome");
+const pages = document.querySelectorAll(".page");
+
+function openPage(pageId) {
+  home.hidden = true;
+
+  pages.forEach(page => {
+    page.hidden = page.id !== pageId;
+  });
+
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  pages.forEach(page => page.hidden = true);
+  home.hidden = false;
+  window.scrollTo(0, 0);
+}
+
+document.querySelectorAll("[data-page]").forEach(button => {
+  button.addEventListener("click", () => {
+    openPage(button.dataset.page);
+  });
+});
+
+document.querySelectorAll("[data-back]").forEach(button => {
+  button.addEventListener("click", goHome);
+});
+
+/* STUDY NOTES */
+function getNotes() {
+  try {
+    return JSON.parse(localStorage.getItem("quantumedu_notes") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function displayNotes() {
+  const list = document.getElementById("notesList");
+  const notes = getNotes();
+
+  list.innerHTML = "";
+
+  if (!notes.length) {
+    list.textContent = "No saved notes yet.";
+    return;
+  }
+
+  notes.forEach((note, index) => {
+    const item = document.createElement("div");
+    item.className = "note-item";
+
+    const title = document.createElement("h3");
+    title.textContent = note.title;
+
+    const content = document.createElement("p");
+    content.textContent = note.text;
+
+    const remove = document.createElement("button");
+    remove.textContent = "Delete";
+    remove.addEventListener("click", () => {
+      const updated = getNotes();
+      updated.splice(index, 1);
+      localStorage.setItem("quantumedu_notes", JSON.stringify(updated));
+      displayNotes();
+    });
+
+    item.append(title, content, remove);
+    list.appendChild(item);
+  });
+}
+
+document.getElementById("saveNote").addEventListener("click", () => {
+  const title = document.getElementById("noteTitle").value.trim();
+  const text = document.getElementById("noteText").value.trim();
+  const message = document.getElementById("noteMessage");
+
+  if (!title || !text) {
+    message.textContent = "Please enter a title and note.";
+    return;
+  }
+
+  const notes = getNotes();
+  notes.unshift({ title, text });
+
+  localStorage.setItem("quantumedu_notes", JSON.stringify(notes));
+
+  document.getElementById("noteTitle").value = "";
+  document.getElementById("noteText").value = "";
+  message.textContent = "Note saved successfully!";
+
+  displayNotes();
+});
+
+displayNotes();
+
+/* GOOGLE BOOKS LIBRARY */
+document.getElementById("bookSearchForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const query = document.getElementById("bookSearch").value.trim();
+  const results = document.getElementById("bookResults");
+  const message = document.getElementById("libraryMessage");
+  const button = document.getElementById("bookSearchButton");
+
+  if (!query) return;
+
+  button.disabled = true;
+  message.textContent = "Searching books...";
+  results.innerHTML = "";
+
+  try {
+    const url = "https://www.googleapis.com/books/v1/volumes?q="
+      + encodeURIComponent(query) + "&maxResults=10";
+
+    const response = await fetch(url);
+
+    if (!response.ok) throw new Error("Book search failed.");
+
+    const data = await response.json();
+
+    if (!data.items || data.items.length === 0) {
+      message.textContent = "No books found. Try another search.";
+      return;
+    }
+
+    message.textContent = "Search results:";
+
+    data.items.forEach(book => {
+      const info = book.volumeInfo || {};
+      const item = document.createElement("div");
+      item.className = "result-item";
+
+      const title = document.createElement("h3");
+      title.textContent = info.title || "Untitled book";
+
+      const author = document.createElement("p");
+      author.textContent = "Author: " + (info.authors || ["Unknown"]).join(", ");
+
+      const description = document.createElement("p");
+      description.textContent = info.description
+        ? info.description.substring(0, 250) + "..."
+        : "No description available.";
+
+      item.append(title, author, description);
+
+      if (info.infoLink) {
+        const link = document.createElement("a");
+        link.href = info.infoLink;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "View Book";
+        item.appendChild(link);
+      }
+
+      results.appendChild(item);
+    });
+
+  } catch (error) {
+    message.textContent = "Unable to search books. Check your internet connection.";
+  } finally {
+    button.disabled = false;
+  }
+});
+
+/* ONLINE QUIZ */
+let quizScore = 0;
+let quizNumber = 0;
+
+const quizQuestions = [
+  {
+    question: "What is the SI unit of force?",
+    options: ["Joule", "Newton", "Watt", "Pascal"],
+    answer: 1
+  },
+  {
+    question: "What is the chemical symbol for water?",
+    options: ["CO2", "O2", "H2O", "NaCl"],
+    answer: 2
+  },
+  {
+    question: "What is 12 × 8?",
+    options: ["84", "96", "108", "88"],
+    answer: 1
+  }
+];
+
+function loadQuestion() {
+  const q = quizQuestions[quizNumber];
+
+  document.getElementById("quizQuestion").textContent =
+    "Question " + (quizNumber + 1) + ": " + q.question;
+
+  const options = document.getElementById("quizOptions");
+  options.innerHTML = "";
+
+  q.options.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.className = "quiz-option";
+    button.textContent = String.fromCharCode(65 + index) + ". " + option;
+
+    button.addEventListener("click", () => {
+      if (options.dataset.answered) return;
+      options.dataset.answered = "yes";
+
+      if (index === q.answer) {
+        quizScore++;
+        document.getElementById("quizMessage").textContent = "Correct answer!";
+      } else {
+        document.getElementById("quizMessage").textContent =
+          "Incorrect. Correct answer: " + q.options[q.answer];
+      }
+
+      document.getElementById("quizScore").textContent =
+        "Score: " + quizScore + " / " + (quizNumber + 1);
+
+      document.getElementById("nextQuestion").hidden = false;
+    });
+
+    options.appendChild(button);
+  });
+
+  options.dataset.answered = "";
+  document.getElementById("quizMessage").textContent = "";
+  document.getElementById("nextQuestion").hidden = true;
+}
+
+document.getElementById("nextQuestion").addEventListener("click", () => {
+  quizNumber++;
+
+  if (quizNumber >= quizQuestions.length) {
+    document.getElementById("quizQuestion").textContent = "Quiz completed!";
+    document.getElementById("quizOptions").innerHTML = "";
+    document.getElementById("quizMessage").textContent =
+      "Final score: " + quizScore + " / " + quizQuestions.length;
+    document.getElementById("nextQuestion").hidden = true;
+
+    quizNumber = 0;
+    quizScore = 0;
+    return;
+  }
+
+  loadQuestion();
+});
+
+loadQuestion();
+
+/* VIDEO SEARCH */
+document.getElementById("videoSearchButton").addEventListener("click", () => {
+  const query = document.getElementById("videoSearch").value.trim();
+
+  if (!query) {
+    alert("Enter a lesson or subject first.");
+    return;
+  }
+
+  const url = "https://www.youtube.com/results?search_query="
+    + encodeURIComponent(query);
+
+  window.open(url, "_blank");
+});
+</script>
 
 </body>
 </html>
