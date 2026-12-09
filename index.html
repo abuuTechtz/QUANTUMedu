@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QUANTUMedu | Student Portal</title>
+<title>QUANTUMedu - Student Portal</title>
 
 <style>
 * {
@@ -14,6 +14,10 @@
   font-family: Arial, sans-serif;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   background: #f5f8ff;
   color: #14213d;
@@ -21,15 +25,12 @@ body {
 
 header {
   background: white;
-  padding: 18px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  padding: 20px 7%;
   box-shadow: 0 2px 12px #dce5f5;
 }
 
 .logo {
-  font-size: 24px;
+  font-size: 26px;
   font-weight: bold;
   color: #1769d2;
 }
@@ -39,48 +40,50 @@ header {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 30px 16px;
+  padding: 25px 15px;
 }
 
 .auth-card {
   background: white;
   width: 100%;
-  max-width: 420px;
-  padding: 32px 25px;
-  border-radius: 18px;
+  max-width: 430px;
+  padding: 35px 25px;
+  border-radius: 20px;
   box-shadow: 0 8px 30px #dce5f5;
   text-align: center;
 }
 
 .auth-card h1 {
   color: #1769d2;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.auth-card h2 {
+  margin: 20px 0;
 }
 
 .auth-card p {
   color: #718096;
-  margin: 12px 0;
+  margin: 15px 0;
 }
 
 .auth-card input {
   width: 100%;
-  padding: 14px;
+  padding: 15px;
   margin: 9px 0;
   border: 1px solid #d5dfed;
-  border-radius: 9px;
-  font-size: 15px;
+  border-radius: 10px;
+  font-size: 16px;
 }
 
-button, .btn {
-  border: none;
+button {
   cursor: pointer;
-  display: inline-block;
-  padding: 13px 22px;
+  border: none;
   border-radius: 9px;
+  padding: 14px 20px;
   background: #1769d2;
   color: white;
   font-weight: bold;
-  text-decoration: none;
 }
 
 .auth-card form button {
@@ -95,19 +98,28 @@ button, .btn {
 }
 
 #authMessage {
-  min-height: 22px;
+  min-height: 25px;
   font-size: 14px;
-  margin-top: 12px;
+}
+
+.account-bar {
+  background: #eaf3ff;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .hero {
-  padding: 85px 8%;
-  background: linear-gradient(135deg, #eaf3ff, white);
+  padding: 80px 8%;
   text-align: center;
+  background: linear-gradient(135deg, #eaf3ff, white);
 }
 
 .hero h1 {
-  font-size: 43px;
+  font-size: 42px;
   margin-bottom: 18px;
 }
 
@@ -165,37 +177,21 @@ button, .btn {
   font-size: 14px;
 }
 
-.account-bar {
-  background: #eaf3ff;
-  padding: 15px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
 footer {
   background: #102b50;
   color: white;
   padding: 30px;
   text-align: center;
-  margin-top: 40px;
 }
 
 footer p {
   color: #d2e1f5;
-  font-size: 13px;
   margin-top: 10px;
 }
 
 @media(max-width:600px) {
   .hero h1 {
     font-size: 34px;
-  }
-
-  .hero {
-    padding: 65px 20px;
   }
 }
 </style>
@@ -209,7 +205,6 @@ footer p {
 
 <!-- LOGIN AND REGISTER -->
 <section id="authSection">
-
   <div class="auth-card">
 
     <h1>QUANTUMedu</h1>
@@ -219,27 +214,18 @@ footer p {
       <h2>Student Login</h2>
 
       <form id="loginForm">
-        <input
-          id="loginEmail"
-          type="email"
-          placeholder="Email address"
-          required
-        >
+        <input id="loginEmail" type="email"
+          placeholder="Email address" required>
 
-        <input
-          id="loginPassword"
-          type="password"
-          placeholder="Password"
-          required
-        >
+        <input id="loginPassword" type="password"
+          placeholder="Password" required>
 
         <button type="submit">LOGIN</button>
       </form>
 
       <p>New student?
-        <button type="button" class="switch-btn" id="showRegister">
-          Create Account
-        </button>
+        <button type="button" class="switch-btn"
+          id="showRegister">Create Account</button>
       </p>
     </div>
 
@@ -247,28 +233,19 @@ footer p {
       <h2>Create Account</h2>
 
       <form id="registerForm">
-        <input
-          id="registerEmail"
-          type="email"
-          placeholder="Email address"
-          required
-        >
+        <input id="registerEmail" type="email"
+          placeholder="Email address" required>
 
-        <input
-          id="registerPassword"
-          type="password"
+        <input id="registerPassword" type="password"
           placeholder="Password (minimum 6 characters)"
-          minlength="6"
-          required
-        >
+          minlength="6" required>
 
         <button type="submit">REGISTER</button>
       </form>
 
       <p>Already registered?
-        <button type="button" class="switch-btn" id="showLogin">
-          Login
-        </button>
+        <button type="button" class="switch-btn"
+          id="showLogin">Login</button>
       </p>
     </div>
 
@@ -276,7 +253,7 @@ footer p {
   </div>
 </section>
 
-<!-- PROTECTED STUDENT AREA -->
+<!-- STUDENT DASHBOARD -->
 <div id="protectedContent" hidden>
 
   <div class="account-bar">
@@ -285,7 +262,7 @@ footer p {
       <p id="studentEmail"></p>
     </div>
 
-    <button type="button" id="logoutButton">Logout</button>
+    <button id="logoutButton" type="button">Logout</button>
   </div>
 
   <section class="hero" id="home">
@@ -336,7 +313,7 @@ footer p {
       <div class="card">
         <div class="emoji">🎥</div>
         <h3>Video Lessons</h3>
-        <p>Learn through educational video content.</p>
+        <p>Learn through educational videos.</p>
       </div>
 
     </div>
@@ -346,7 +323,7 @@ footer p {
     <h2>About QUANTUMedu</h2>
     <p>
       QUANTUMedu is designed to make learning
-      accessible, simple and effective for everyone.
+      accessible, simple and effective.
     </p>
   </section>
 
@@ -358,7 +335,7 @@ footer p {
 
 </div>
 
-<script type="module" src="auth.js"></script>
+<script type="module" src="./auth.js"></script>
 
 </body>
 </html>
