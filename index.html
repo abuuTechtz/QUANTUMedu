@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QUANTUMedu | Learn Without Limits</title>
+<title>QUANTUMedu | Student Portal</title>
 
 <style>
 * {
@@ -34,16 +34,75 @@ header {
   color: #1769d2;
 }
 
-nav a {
+#authSection {
+  min-height: 85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 16px;
+}
+
+.auth-card {
+  background: white;
+  width: 100%;
+  max-width: 420px;
+  padding: 32px 25px;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px #dce5f5;
+  text-align: center;
+}
+
+.auth-card h1 {
+  color: #1769d2;
+  margin-bottom: 8px;
+}
+
+.auth-card p {
+  color: #718096;
+  margin: 12px 0;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  border: 1px solid #d5dfed;
+  border-radius: 9px;
+  font-size: 15px;
+}
+
+button, .btn {
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 9px;
+  background: #1769d2;
+  color: white;
+  font-weight: bold;
   text-decoration: none;
-  color: #26354d;
-  margin-left: 20px;
+}
+
+.auth-card form button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.switch-btn {
+  background: transparent;
+  color: #1769d2;
+  padding: 5px;
+}
+
+#authMessage {
+  min-height: 22px;
   font-size: 14px;
+  margin-top: 12px;
 }
 
 .hero {
   padding: 85px 8%;
-  background: linear-gradient(135deg, #eaf3ff, #ffffff);
+  background: linear-gradient(135deg, #eaf3ff, white);
   text-align: center;
 }
 
@@ -61,23 +120,6 @@ nav a {
   max-width: 550px;
   margin: auto;
   line-height: 1.7;
-}
-
-.btn {
-  display: inline-block;
-  margin: 25px 8px 0;
-  padding: 14px 25px;
-  border-radius: 9px;
-  text-decoration: none;
-  background: #1769d2;
-  color: white;
-  font-weight: bold;
-}
-
-.btn.secondary {
-  background: white;
-  color: #1769d2;
-  border: 1px solid #1769d2;
 }
 
 .section {
@@ -123,6 +165,16 @@ nav a {
   font-size: 14px;
 }
 
+.account-bar {
+  background: #eaf3ff;
+  padding: 15px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 footer {
   background: #102b50;
   color: white;
@@ -138,17 +190,6 @@ footer p {
 }
 
 @media(max-width:600px) {
-  header {
-    padding: 16px;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  nav a {
-    margin-left: 8px;
-    font-size: 12px;
-  }
-
   .hero h1 {
     font-size: 34px;
   }
@@ -164,119 +205,160 @@ footer p {
 
 <header>
   <div class="logo">QUANTUMedu.</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#features">Features</a>
-    <a href="#about">About</a>
-  </nav>
 </header>
 
-<section class="hero" id="home">
-  <h1>Learn Without <span>Limits.</span></h1>
-  <p>
-    Welcome to QUANTUMedu, your modern digital
-    learning platform. Explore knowledge, improve
-    your skills and achieve your academic goals.
-  </p>
+<!-- LOGIN AND REGISTER -->
+<section id="authSection">
 
-  <a href="#features" class="btn">Explore Platform</a>
-  <a href="#about" class="btn secondary">Learn More</a>
-</section>
+  <div class="auth-card">
 
-<section class="section" id="features">
-  <h2>Explore QUANTUMedu</h2>
-  <p>Everything you need for your learning journey.</p>
+    <h1>QUANTUMedu</h1>
+    <p>Welcome to your digital learning platform.</p>
 
-  <div class="cards">
+    <div id="loginSection">
+      <h2>Student Login</h2>
 
-    <div class="card">
-      <div class="emoji">📚</div>
-      <h3>Online Courses</h3>
-      <p>Explore educational courses and learning materials.</p>
+      <form id="loginForm">
+        <input
+          id="loginEmail"
+          type="email"
+          placeholder="Email address"
+          required
+        >
+
+        <input
+          id="loginPassword"
+          type="password"
+          placeholder="Password"
+          required
+        >
+
+        <button type="submit">LOGIN</button>
+      </form>
+
+      <p>New student?
+        <button type="button" class="switch-btn" id="showRegister">
+          Create Account
+        </button>
+      </p>
     </div>
 
-    <div class="card">
-      <div class="emoji">📝</div>
-      <h3>Study Notes</h3>
-      <p>Access and organize your study notes.</p>
+    <div id="registerSection" hidden>
+      <h2>Create Account</h2>
+
+      <form id="registerForm">
+        <input
+          id="registerEmail"
+          type="email"
+          placeholder="Email address"
+          required
+        >
+
+        <input
+          id="registerPassword"
+          type="password"
+          placeholder="Password (minimum 6 characters)"
+          minlength="6"
+          required
+        >
+
+        <button type="submit">REGISTER</button>
+      </form>
+
+      <p>Already registered?
+        <button type="button" class="switch-btn" id="showLogin">
+          Login
+        </button>
+      </p>
     </div>
 
-    <div class="card">
-      <div class="emoji">📖</div>
-      <h3>Online Library</h3>
-      <p>Discover books and educational resources.</p>
-    </div>
-
-    <div class="card">
-      <div class="emoji">🧠</div>
-      <h3>Quantum AI</h3>
-      <p>Your future AI learning assistant.</p>
-    </div>
-
-    <div class="card">
-      <div class="emoji">🎯</div>
-      <h3>Online Quiz</h3>
-      <p>Practice questions and test your knowledge.</p>
-    </div>
-
-    <div class="card">
-      <div class="emoji">🎥</div>
-      <h3>Video Lessons</h3>
-      <p>Learn through educational video content.</p>
-    </div>
-
+    <p id="authMessage" aria-live="polite"></p>
   </div>
 </section>
 
-<section class="section" id="about">
-  <h2>About QUANTUMedu</h2>
-  <p>
-    QUANTUMedu is designed to make learning
-    accessible, simple and effective for everyone.
-  </p>
-</section>
+<!-- PROTECTED STUDENT AREA -->
+<div id="protectedContent" hidden>
 
-<footer>
-  <h3>QUANTUMedu</h3>
-  <p>Learn • Explore • Achieve</p>
-  <p>© 2026 QUANTUMedu. All rights reserved.</p>
-</footer>
+  <div class="account-bar">
+    <div>
+      <strong>Student Dashboard</strong>
+      <p id="studentEmail"></p>
+    </div>
 
-<section id="authSection" style="max-width:500px;margin:40px auto;padding:25px;background:#f0f7ff;border-radius:15px;color:#123;">
-  
-  <div id="loginSection">
-    <h2>Student Login</h2>
-    <form id="loginForm">
-      <input id="loginEmail" type="email" placeholder="Email address" required style="width:100%;padding:12px;margin:8px 0;">
-      <input id="loginPassword" type="password" placeholder="Password" required style="width:100%;padding:12px;margin:8px 0;">
-      <button type="submit">Login</button>
-    </form>
-    <p>Don't have an account?
-      <button type="button" id="showRegister">Create Account</button>
-    </p>
-  </div>
-
-  <div id="registerSection" hidden>
-    <h2>Create Student Account</h2>
-    <form id="registerForm">
-      <input id="registerEmail" type="email" placeholder="Email address" required style="width:100%;padding:12px;margin:8px 0;">
-      <input id="registerPassword" type="password" placeholder="Password (minimum 6 characters)" minlength="6" required style="width:100%;padding:12px;margin:8px 0;">
-      <button type="submit">Register</button>
-    </form>
-    <p>Already have an account?
-      <button type="button" id="showLogin">Login</button>
-    </p>
-  </div>
-
-  <div id="dashboard" hidden>
-    <h2>Welcome to QUANTUMedu!</h2>
-    <p>Logged in as: <span id="studentEmail"></span></p>
     <button type="button" id="logoutButton">Logout</button>
   </div>
 
-  <p id="authMessage"></p>
-</section>
+  <section class="hero" id="home">
+    <h1>Learn Without <span>Limits.</span></h1>
+    <p>
+      Welcome to QUANTUMedu, your modern digital
+      learning platform. Explore knowledge, improve
+      your skills and achieve your academic goals.
+    </p>
+  </section>
+
+  <section class="section" id="features">
+    <h2>Explore QUANTUMedu</h2>
+    <p>Everything you need for your learning journey.</p>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="emoji">📚</div>
+        <h3>Online Courses</h3>
+        <p>Explore educational courses and learning materials.</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">📝</div>
+        <h3>Study Notes</h3>
+        <p>Access and organize your study notes.</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">📖</div>
+        <h3>Online Library</h3>
+        <p>Discover books and educational resources.</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">🧠</div>
+        <h3>Quantum AI</h3>
+        <p>Your AI learning assistant.</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">🎯</div>
+        <h3>Online Quiz</h3>
+        <p>Practice questions and test your knowledge.</p>
+      </div>
+
+      <div class="card">
+        <div class="emoji">🎥</div>
+        <h3>Video Lessons</h3>
+        <p>Learn through educational video content.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <h2>About QUANTUMedu</h2>
+    <p>
+      QUANTUMedu is designed to make learning
+      accessible, simple and effective for everyone.
+    </p>
+  </section>
+
+  <footer>
+    <h3>QUANTUMedu</h3>
+    <p>Learn • Explore • Achieve</p>
+    <p>© 2026 QUANTUMedu. All rights reserved.</p>
+  </footer>
+
+</div>
 
 <script type="module" src="auth.js"></script>
+
 </body>
 </html>
