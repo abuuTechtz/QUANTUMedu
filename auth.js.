@@ -6,41 +6,45 @@ import {
   monitorLogin
 } from "./firebase.js";
 
-const registerForm = document.getElementById("registerForm");
-const loginForm = document.getElementById("loginForm");
-const registerSection = document.getElementById("registerSection");
+const authSection = document.getElementById("authSection");
+const protectedContent = document.getElementById("protectedContent");
 const loginSection = document.getElementById("loginSection");
-const dashboard = document.getElementById("dashboard");
+const registerSection = document.getElementById("registerSection");
 const message = document.getElementById("authMessage");
 
 function showMessage(text, error = false) {
-  if (message) {
-    message.textContent = text;
-    message.style.color = error ? "#dc2626" : "#15803d";
-  }
-}
-
-function showDashboard(user) {
-  registerSection.hidden = true;
-  loginSection.hidden = true;
-  dashboard.hidden = false;
-
-  document.getElementById("studentEmail").textContent = user.email;
+  message.textContent = text;
+  message.style.color = error ? "#dc2626" : "#15803d";
 }
 
 function showLogin() {
-  dashboard.hidden = true;
-  registerSection.hidden = true;
+  authSection.hidden = false;
+  authSection.style.display = "flex";
+  protectedContent.hidden = true;
   loginSection.hidden = false;
+  registerSection.hidden = true;
+  showMessage("");
 }
 
 function showRegister() {
-  dashboard.hidden = true;
+  authSection.hidden = false;
+  authSection.style.display = "flex";
+  protectedContent.hidden = true;
   loginSection.hidden = true;
   registerSection.hidden = false;
+  showMessage("");
 }
 
-registerForm?.addEventListener("submit", async (event) => {
+function showDashboard(user) {
+  authSection.hidden = true;
+  protectedContent.hidden = false;
+  document.getElementById("studentEmail").textContent = user.email;
+}
+
+document.getElementById("showRegister").addEventListener("click", showRegister);
+document.getElementById("showLogin").addEventListener("click", showLogin);
+
+document.getElementById("registerForm").addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const email = document.getElementById("registerEmail").value.trim();
@@ -55,7 +59,7 @@ registerForm?.addEventListener("submit", async (event) => {
   }
 });
 
-loginForm?.addEventListener("submit", async (event) => {
+document.getElementById("loginForm").addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const email = document.getElementById("loginEmail").value.trim();
@@ -70,18 +74,13 @@ loginForm?.addEventListener("submit", async (event) => {
   }
 });
 
-document.getElementById("logoutButton")?.addEventListener("click", async () => {
+document.getElementById("logoutButton").addEventListener("click", async () => {
   try {
     await logoutStudent();
-    showLogin();
-    showMessage("You have logged out.");
-  } catch {
-    showMessage("Could not log out. Try again.", true);
+  } catch (error) {
+    showMessage("Could not log out. Please try again.", true);
   }
 });
-
-document.getElementById("showRegister")?.addEventListener("click", showRegister);
-document.getElementById("showLogin")?.addEventListener("click", showLogin);
 
 function getErrorMessage(code) {
   const errors = {
