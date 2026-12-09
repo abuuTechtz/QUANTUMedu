@@ -15,8 +15,8 @@ const firebaseConfig = {
   authDomain: "quantumedu-cf634.firebaseapp.com",
   projectId: "quantumedu-cf634",
   storageBucket: "quantumedu-cf634.firebasestorage.app",
-  messagingSenderId: ""274505652047",
-  appId: ""1:274505652047:web:88982f53ce23b548e7973a"
+  messagingSenderId: "274505652047",
+  appId: "1:274505652047:web:88982f53ce23b548e7973a"
 };
 
 // Initialize Firebase
