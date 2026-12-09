@@ -17,6 +17,13 @@ function showMessage(text, error = false) {
   message.style.color = error ? "#dc2626" : "#15803d";
 }
 
+function showDashboard(user) {
+  authSection.hidden = true;
+  protectedContent.hidden = false;
+  document.getElementById("studentEmail").textContent = user.email;
+  window.scrollTo(0, 0);
+}
+
 function showLogin() {
   authSection.hidden = false;
   authSection.style.display = "flex";
@@ -35,10 +42,17 @@ function showRegister() {
   showMessage("");
 }
 
-function showDashboard(user) {
-  authSection.hidden = true;
-  protectedContent.hidden = false;
-  document.getElementById("studentEmail").textContent = user.email;
+function getErrorMessage(code) {
+  const errors = {
+    "auth/email-already-in-use": "Email already registered.",
+    "auth/invalid-email": "Invalid email address.",
+    "auth/weak-password": "Password must have at least 6 characters.",
+    "auth/invalid-credential": "Incorrect email or password.",
+    "auth/network-request-failed": "Check your internet connection.",
+    "auth/too-many-requests": "Try again later."
+  };
+
+  return errors[code] || "Error: " + code;
 }
 
 document.getElementById("showRegister").addEventListener("click", showRegister);
@@ -51,9 +65,9 @@ document.getElementById("registerForm").addEventListener("submit", async (event)
   const password = document.getElementById("registerPassword").value;
 
   try {
-    showMessage("Creating your account...");
-    await registerStudent(email, password);
-    showMessage("Account created successfully!");
+    showMessage("Creating account...");
+    const result = await registerStudent(email, password);
+    showDashboard(result.user);
   } catch (error) {
     showMessage(getErrorMessage(error.code), true);
   }
@@ -67,8 +81,8 @@ document.getElementById("loginForm").addEventListener("submit", async (event) =>
 
   try {
     showMessage("Logging in...");
-    await loginStudent(email, password);
-    showMessage("Login successful!");
+    const result = await loginStudent(email, password);
+    showDashboard(result.user);
   } catch (error) {
     showMessage(getErrorMessage(error.code), true);
   }
@@ -78,22 +92,9 @@ document.getElementById("logoutButton").addEventListener("click", async () => {
   try {
     await logoutStudent();
   } catch (error) {
-    showMessage("Could not log out. Please try again.", true);
+    showMessage("Could not log out. Try again.", true);
   }
 });
-
-function getErrorMessage(code) {
-  const errors = {
-    "auth/email-already-in-use": "This email is already registered.",
-    "auth/invalid-email": "Please enter a valid email.",
-    "auth/weak-password": "Password must have at least 6 characters.",
-    "auth/invalid-credential": "Incorrect email or password.",
-    "auth/network-request-failed": "Check your internet connection.",
-    "auth/too-many-requests": "Too many attempts. Try again later."
-  };
-
-  return errors[code] || "Something went wrong. Please try again.";
-}
 
 monitorLogin((user) => {
   if (user) {
